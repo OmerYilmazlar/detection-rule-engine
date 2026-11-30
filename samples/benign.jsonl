@@ -1,0 +1,5 @@
+{"timestamp_ms":1000,"pid":100,"target_pid":200,"api":"ReadFile"}
+{"timestamp_ms":1100,"pid":100,"kind":"process_start","fields":{"ImageName":"C:\\Windows\\notepad.exe"}}
+{"timestamp_ms":1200,"pid":100,"kind":"image_load","fields":{"ImageName":"C:\\Windows\\System32\\kernel32.dll"}}
+{"timestamp_ms":1300,"pid":300,"kind":"process_start","fields":{"ImageName":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe"}}
+{"timestamp_ms":1400,"pid":301,"kind":"image_load","fields":{"ImageName":"C:\\Temp\\unrelated.dll"}}

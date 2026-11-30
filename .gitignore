@@ -1,0 +1,8 @@
+.zig-cache/
+.zig-global-cache/
+.validation/
+*.exe
+*.pdb
+*.obj
+alerts*.jsonl
+alerts*.summary.json

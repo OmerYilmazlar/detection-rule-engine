@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "DRE-REMOTE-THREAD",
+      "title": "Remote-thread API observed in supplied telemetry",
+      "severity": "medium",
+      "group_by": ["pid"],
+      "window_ms": 1000,
+      "steps": [{"all": [{"field": "api", "op": "eq", "value": "CreateRemoteThread"}]}]
+    },
+    {
+      "id": "DRE-INJECTION-SEQUENCE",
+      "title": "Remote memory write followed by remote thread creation",
+      "severity": "high",
+      "group_by": ["pid", "target_pid"],
+      "window_ms": 5000,
+      "steps": [
+        {"all": [{"field": "api", "op": "eq", "value": "WriteProcessMemory"}]},
+        {"all": [{"field": "api", "op": "eq", "value": "CreateRemoteThread"}]}
+      ]
+    },
+    {
+      "id": "DRE-SCRIPT-HOST-IMAGE",
+      "title": "PowerShell process loads an image from a temporary directory",
+      "severity": "medium",
+      "group_by": ["pid"],
+      "window_ms": 10000,
+      "steps": [
+        {"all": [
+          {"field": "kind", "op": "eq", "value": "process_start"},
+          {"field": "fields.ImageName", "op": "ends_with", "value": "\\powershell.exe", "ignore_case": true}
+        ]},
+        {"all": [
+          {"field": "kind", "op": "eq", "value": "image_load"},
+          {"field": "fields.ImageName", "op": "contains", "value": "\\temp\\", "ignore_case": true}
+        ]}
+      ]
+    }
+  ]
+}

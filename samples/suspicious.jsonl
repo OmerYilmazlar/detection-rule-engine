@@ -1,0 +1,5 @@
+{"timestamp_ms":1000,"pid":4120,"target_pid":5560,"api":"WriteProcessMemory"}
+{"timestamp_ms":1100,"pid":7777,"target_pid":5560,"api":"ReadFile"}
+{"timestamp_ms":1500,"pid":4120,"target_pid":5560,"api":"CreateRemoteThread"}
+{"timestamp_unix_100ns":20000000,"process_id":9000,"header_pid":4,"kind":"process_start","fields":[{"name":"ImageName","value":"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe","encoding":"utf8"}]}
+{"timestamp_unix_100ns":25000000,"process_id":9000,"header_pid":4,"kind":"image_load","fields":[{"name":"ImageName","value":"C:\\Users\\Example\\AppData\\Local\\Temp\\sample.dll","encoding":"utf8"}]}
